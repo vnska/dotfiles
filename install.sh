@@ -64,9 +64,10 @@ DOTFILES_DIR="$HOME/.dotfiles"
 echo -e "${BOLD}${MAGENTA}${UNDERLINE}Dotfiles${RESET}"
 if [[ -d "$DOTFILES_DIR" ]]; then
   echo -e \
-    "${MAGENTA}Directory ${BOLD}${WHITE}already present. ${BLUE}[o/u/q]\n" \
+    "${MAGENTA}Directory ${BOLD}${WHITE}already present. ${BLUE}[o/u/p/q]\n" \
     "   ${BOLD}${BLUE}o: ${WHITE}override\n" \
     "   ${BOLD}${BLUE}u: ${WHITE}update\n" \
+    "   ${BOLD}${BLUE}p: ${WHITE}pass\n" \
     "   ${BOLD}${BLUE}q: ${WHITE}quit"
   while true; do
     read -r answer </dev/tty
@@ -80,6 +81,9 @@ if [[ -d "$DOTFILES_DIR" ]]; then
       echo -en "${BOLD}${GREEN}"
       git -C "$DOTFILES_DIR" pull --ff-only
       echo -en "${RESET}"
+      break
+      ;;
+    p | P)
       break
       ;;
     q | Q)
